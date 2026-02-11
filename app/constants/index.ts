@@ -1,72 +1,55 @@
-export const navigationLinks = [
+import { SiteNavLink } from '../../types';
+
+
+export const SITE_NAV_LINKS: readonly SiteNavLink[] = [
+  { label: "Explore", href: "/explore", order: 1 },
+  { label: "Work", href: "/work", order: 2 },
+  { label: "Services", href: "/services", order: 3 },
+  { label: "About", href: "/about", order: 4 },
+  { label: "Resources", href: "/resources", order: 5 },
+  { label: "Career", href: "/careers", order: 6 },
+  { label: "Contact", href: "/contact", order: 7 },
+  { label: "Blog", href: "/blog", order: 8 },
+] as const;
+
+import { NavLink } from '../../types';
+
+export const NAVIGATION: NavLink[] = [
   {
-    href: "/about",
-    label: "About us",
+    label: "Explore",
+    href: "/explore",
   },
   {
-    href: "/services",
+    label: "Work",
+    href: "/work",
+  },
+  {
     label: "Services",
+    href: "/services",
   },
   {
-    href: "/projects",
-    label: "Projects",
+    label: "Resources",
+    children: [
+      {
+        label: "Blog",
+        href: "/blog",
+      },
+      {
+        label: "Resources Home",
+        href: "/resources",
+      },
+      {
+        label: "Career",
+        href: "/careers",
+      },
+    ],
   },
   {
-    href: "/contact",
+    label: "About",
+    href: "/about",
+  },
+  {
     label: "Contact",
+    href: "/contact",
   },
-
-];
-
-export const projects = [
-  {
-    id:1,
-    title: "SomaBooks",
-    description: "lorem some details",
-    coverImg: "/",
-    category:"SaaS",
-    tech: ["Next","mongoDB","auth.js", "tailwind"],
-    services: ["UI Design,","Web App Development",],
-    images:"/"
-  },
-   {
-    id:2,
-    title: "Kegaa",
-    description: "lorem some details",
-    coverImg: "/",
-    category:"Marketplace",
-    tech: ["Next","mongoDB","auth.js", "tailwind"],
-    services: ["UI Design,","Web App Development",],
-    images:"/"
-  },
-   {
-    id:3,
-    title: "Jua",
-    description: "lorem some details",
-    coverImg: "/",
-    category:"CRM",
-    tech: ["Next","mongoDB","auth.js", "tailwind"],
-    services: ["UI Design,","Web App Development",],
-    images:"/"
-  },
-  {
-    id:4,
-    title: "LeafEdge",
-    description: "lorem some details",
-    coverImg: "/",
-    category:"B2B",
-    tech: ["Next","Postgres","auth0", "tailwind", "Ant Design"],
-    services: ["UI Design,","Web App Development",],
-    images:"/"
-  },
-   {
-    id:5,
-    title: "kalocal",
-    description: "lorem some details",
-    coverImg: "/",
-    category:"LMS",
-    tech: ["Next","Postgres","auth0", "tailwind", "Ant Design"],
-    services: ["UI Design,","Web App Development",],
-    images:"/"
-  },
-]
+] as const;

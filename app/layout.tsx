@@ -1,17 +1,34 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+
+const manrope = localFont({
+  src: [
+    { path: "fonts/manrope/Manrope-Bold.ttf" },
+    { path: "fonts/manrope/Manrope-ExtraBold.ttf" },
+    { path: "fonts/manrope/Manrope-ExtraLight.ttf" },
+    { path: "fonts/manrope/Manrope-Light.ttf" },
+    { path: "fonts/manrope/Manrope-Medium.ttf" },
+    { path: "fonts/manrope/Manrope-Regular.ttf" },
+    { path: "fonts/manrope/Manrope-SemiBold.ttf" },
+  ],
+  variable: "--font-manrope",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const outfit = localFont({
+  src: [
+    { path: "fonts/outfit/Outfit-Black.ttf" },
+    { path: "fonts/outfit/Outfit-Bold.ttf" },
+    { path: "fonts/outfit/Outfit-ExtraBold.ttf" },
+    { path: "fonts/outfit/Outfit-ExtraLight.ttf" },
+    { path: "fonts/outfit/Outfit-Light.ttf" },
+    { path: "fonts/outfit/Outfit-Medium.ttf" },
+    { path: "fonts/outfit/Outfit-Regular.ttf" },
+    { path: "fonts/outfit/Outfit-SemiBold.ttf" },
+    { path: "fonts/outfit/Outfit-Thin.ttf" },
+  ],
+  variable: "--font-outfit",
 });
 
 export const metadata: Metadata = {
@@ -26,12 +43,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <Navbar/>
+       <body className={`${manrope.variable} ${outfit.variable} antialiased`}>
+     
         {children}
-        <Footer/>
+    
       </body>
     </html>
   );
