@@ -1,8 +1,22 @@
+"use client"
+
+
+import AuthForm from '@/components/AuthForm'
+import { signupSchema } from '@/lib/validations'
+
 import React from 'react'
 
 const SignUp = () => {
   return (
-    <div>SignUp</div>
+ <AuthForm 
+        type="SIGN_UP"
+        schema={signupSchema}
+        defaultValues={{ 
+          email:"", 
+          password:""
+         }}
+       onSubmit={() => {}}
+    />
   )
 }
 

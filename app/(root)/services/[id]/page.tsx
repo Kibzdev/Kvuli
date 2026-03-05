@@ -4,7 +4,7 @@ import CapabilitiesSection from "@/components/services/CapabilitiesSection";
 import DeliverablesSection from "@/components/services/DeliverablesSection";
 import EngagementModelsSection from "@/components/services/EngagementModelsSection";
 import FAQsSection from "@/components/services/FAQsSection";
-import { SERVICE_SPECS } from '../../../constants/services';
+import { SERVICE_SPECS } from '../../../../constants/services';
 
 
 interface ServicePageProps {

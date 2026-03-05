@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { NAVIGATION, SITE_NAV_LINKS } from "../app/constants";
+import { NAVIGATION, SITE_NAV_LINKS } from "../constants";
 
   
 

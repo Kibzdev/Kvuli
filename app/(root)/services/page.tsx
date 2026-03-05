@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SERVICE_SPECS } from '../../constants/services';
+import { SERVICE_SPECS } from '../../../constants/services';
 import ServicesHero from '../../../components/services/ServicesHero';
 
 

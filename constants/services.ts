@@ -1,4 +1,4 @@
-import { NavServiceItem, ServiceSpecification } from "../../types";
+import { NavServiceItem, ServiceSpecification } from "../types";
 
 export const SERVICE_SPECS: ServiceSpecification[] = [
   /* =========================
