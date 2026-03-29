@@ -1,3 +1,4 @@
+import { icons } from 'lucide-react';
 import { SiteNavLink } from '../types';
 
 export const SITE_NAV_LINKS: readonly SiteNavLink[] = [
@@ -14,13 +15,63 @@ export const SITE_NAV_LINKS: readonly SiteNavLink[] = [
 
 
 export const FIELD_NAMES = {
-  fullName: "Full Name",
+  firstName: "First Name",
   email: "Email",
   password: "Password",
+  jobTitle:"Job Title",
 
 };
 export const FIELD_TYPES = {
-  fullName: "text",
+  firstName: "text",
   email: "email",
   password: "password",
+  JobTitle:"text",
 };
+
+export const adminSidebarLinks = [
+  {
+    label: "Home",
+    href: "/admin",
+    icon: "/assets/icons/home.svg",
+  },
+  {
+    label: "Projects",
+    href: "/admin/projects",
+    icon: "/assets/icons/projects.svg",
+  },
+  {
+    label: "Services",
+    href: "/admin/services",
+    icon: "/assets/icons/services.svg",
+  },
+  {
+    label: "Users",
+    href: "/admin/users",
+    icon: "/assets/icons/user.svg",
+  },
+  {
+    label: "Teams",
+    href: "/admin/teams",
+    icon: "/assets/icons/teams.svg",
+  },
+  {
+    label: "Knowledge Base",
+    href: "/admin/knowledge",
+    icon: "/assets/icons/knowledge.svg",
+  },
+  {
+    label: "White Papers",
+    href: "/admin/resources/white-papers",
+    icon: "/assets/icons/white-papers.svg",
+  },
+  {
+    label: "Resources",
+    href: "/admin/resources",
+    icon: "/assets/icons/resources.svg",
+  },
+  {
+    label: "Settings",
+    href: "/admin/settings",
+    icon: "/assets/icons/settings.svg",
+  },
+];

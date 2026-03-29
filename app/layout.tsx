@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import "./globals.css";
+import localFont from "next/font/local";
+import Providers from "./providers";
+import { auth } from "@/auth";
+
 
 
 const manrope = localFont({
@@ -36,18 +39,20 @@ export const metadata: Metadata = {
   description: "Software Build Partner, That gets it ! ",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const session = await auth();
   return (
     <html lang="en">
        <body className={`${manrope.variable} ${outfit.variable} antialiased`}>
-     
+         <Providers session={session}>
         {children}
-    
+         </Providers>
       </body>
+     
     </html>
   );
 }

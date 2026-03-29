@@ -1,6 +1,6 @@
 "use client"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { DefaultValues, Path, SubmitHandler, useForm, UseFormReturn } from "react-hook-form"
+import { DefaultValues, Path, Resolver, SubmitHandler, useForm, UseFormReturn } from "react-hook-form"
 import { Button } from "@/components/ui/button"
 import {
   Form,
@@ -11,17 +11,18 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input"
-import { signInSchema } from '@/lib/validations'
 import React from 'react'
 import { FieldValues } from 'react-hook-form'
 import { z, ZodType } from "zod"
-import { is } from "zod/v4/locales";
 import Link from "next/link";
 import { FIELD_NAMES, FIELD_TYPES } from "@/constants";
 
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+
 
 interface Props <T extends FieldValues>{
-  schema: ZodType<T>;
+  schema: z.ZodType<T>;
   defaultValues: DefaultValues<T>;
   onSubmit: (data: T) => Promise<{ success: boolean; error?: string }>;
   type: "SIGN_IN" | "SIGN_UP";
@@ -34,13 +35,27 @@ const AuthForm =  <T extends FieldValues>({
     defaultValues,
      onSubmit,
     }: Props<T>) => {
+      const router = useRouter();
 const isSignIn = type === "SIGN_IN";
 
-  const form: UseFormReturn<T> = useForm({
-    resolver: zodResolver(schema),
+  const form= useForm<T>({
+    resolver: zodResolver(schema) as Resolver<T>,
     defaultValues: defaultValues as DefaultValues<T>,
   });
-   const handleSubmit : SubmitHandler<T> = async (data) => {}
+   const handleSubmit : SubmitHandler<T> = async (data) => {
+    const result = await onSubmit(data);
+    if (result.success) {
+      toast .success(isSignIn 
+        ? "You have successfully signed in."
+        : "Your account has been created successfully."
+      );
+      router.push('/')
+    }
+      else if (result.error) {
+    toast.error(result.error);
+  }
+    }
+   
 
  
     
@@ -94,4 +109,4 @@ const isSignIn = type === "SIGN_IN";
 )
 
     }
-export default AuthForm
+export default AuthForm;

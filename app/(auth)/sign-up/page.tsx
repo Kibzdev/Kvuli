@@ -2,6 +2,7 @@
 
 
 import AuthForm from '@/components/AuthForm'
+import { signUp } from '@/lib/actions/auth'
 import { signupSchema } from '@/lib/validations'
 
 import React from 'react'
@@ -12,10 +13,12 @@ const SignUp = () => {
         type="SIGN_UP"
         schema={signupSchema}
         defaultValues={{ 
+          firstName: "",
           email:"", 
-          password:""
+          password:"",
+          jobTitle: "",
          }}
-       onSubmit={() => {}}
+       onSubmit={signUp}
     />
   )
 }

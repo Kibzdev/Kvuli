@@ -1,11 +1,14 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { NAVIGATION, SITE_NAV_LINKS } from "../constants";
+import { SITE_NAV_LINKS } from "../constants";
+import { Avatar, AvatarFallback,  } from "@/components/ui/avatar"
+import { Session } from "next-auth";
+import { getInitials } from "@/lib/utils";
 
   
 
-export default function Navbar() {
+export default function Navbar({ session}: {session: Session}) {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMobileItem, setOpenMobileItem] = useState<string | null>(null);
@@ -34,6 +37,16 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
+        <li className="list-none">
+          <Link href="my-profile">
+          <Avatar>
+            <AvatarFallback className="bg-secondary">{getInitials(session?.user?.name || "IN")}
+
+            </AvatarFallback>
+          </Avatar>
+          
+          </Link>
+        </li>
            {/* Mobile toggle*/}
         <button
             className="md:hidden"
