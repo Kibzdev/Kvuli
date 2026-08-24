@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kvuli
 
-## Getting Started
+A pnpm monorepo with a Next.js frontend/admin and a NestJS backend API.
 
-First, run the development server:
+## Structure
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+apps/
+  web/   Next.js app (marketing site + admin panel), still owns Drizzle/Postgres access and next-auth
+  api/   NestJS backend API (scaffolded, not yet wired to the database/auth)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Getting started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Install dependencies for the whole workspace from the repo root:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm install
+```
 
-## Learn More
+Run an individual app:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+pnpm dev:web     # Next.js on http://localhost:3000
+pnpm dev:api     # NestJS on http://localhost:4000
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Run both at once:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+pnpm dev
+```
 
-## Deploy on Vercel
+Each app reads its own `.env.local` (`apps/web/.env.local`, `apps/api/.env.local`) — these are gitignored.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Database (Drizzle, lives under `apps/web`)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+pnpm db:generate   # drizzle-kit generate
+pnpm db:migrate    # drizzle-kit migrate
+pnpm db:studio     # drizzle-kit studio
+```
+
+## Deploying
+
+- `apps/web` deploys as a standard Next.js app (e.g. Vercel).
+- `apps/api` builds with `pnpm --filter @kvuli/api run build` and runs with `node apps/api/dist/main.js`.

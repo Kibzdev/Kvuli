@@ -1,4 +1,14 @@
-import { icons } from 'lucide-react';
+import {
+  LayoutDashboard,
+  FolderKanban,
+  Briefcase,
+  Users,
+  UsersRound,
+  BookOpen,
+  FileText,
+  Library,
+  Settings,
+} from 'lucide-react';
 import { SiteNavLink } from '../types';
 
 export const SITE_NAV_LINKS: readonly SiteNavLink[] = [
@@ -32,46 +42,46 @@ export const adminSidebarLinks = [
   {
     label: "Home",
     href: "/admin",
-    icon: "/assets/icons/home.svg",
+    icon: LayoutDashboard,
   },
   {
     label: "Projects",
     href: "/admin/projects",
-    icon: "/assets/icons/projects.svg",
+    icon: FolderKanban,
   },
   {
     label: "Services",
     href: "/admin/services",
-    icon: "/assets/icons/services.svg",
+    icon: Briefcase,
   },
   {
     label: "Users",
     href: "/admin/users",
-    icon: "/assets/icons/user.svg",
+    icon: Users,
   },
   {
     label: "Teams",
     href: "/admin/teams",
-    icon: "/assets/icons/teams.svg",
+    icon: UsersRound,
   },
   {
     label: "Knowledge Base",
     href: "/admin/knowledge",
-    icon: "/assets/icons/knowledge.svg",
+    icon: BookOpen,
   },
   {
     label: "White Papers",
     href: "/admin/resources/white-papers",
-    icon: "/assets/icons/white-papers.svg",
+    icon: FileText,
   },
   {
     label: "Resources",
     href: "/admin/resources",
-    icon: "/assets/icons/resources.svg",
+    icon: Library,
   },
   {
     label: "Settings",
     href: "/admin/settings",
-    icon: "/assets/icons/settings.svg",
+    icon: Settings,
   },
 ];
