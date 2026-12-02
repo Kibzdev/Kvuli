@@ -8,9 +8,9 @@
     "dev": "pnpm --recursive --parallel run dev",
     "build": "pnpm --recursive run build",
     "lint": "pnpm --recursive run lint",
-    "db:generate": "pnpm --filter @kvuli/web run db:generate",
-    "db:migrate": "pnpm --filter @kvuli/web run db:migrate",
-    "db:studio": "pnpm --filter @kvuli/web run db:studio"
+    "db:generate": "pnpm --filter @kvuli/database run db:generate",
+    "db:migrate": "pnpm --filter @kvuli/database run db:migrate",
+    "db:studio": "pnpm --filter @kvuli/database run db:studio"
   },
   "engines": {
     "node": ">=20"

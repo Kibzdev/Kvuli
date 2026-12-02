@@ -1,10 +1,11 @@
 "use server"
 import { signIn } from "@/auth";
-import { db } from "@/database/drizzle";
-import { users } from "@/database/schema";
+import { getDb, users } from "@kvuli/database";
 import { AuthCredentials } from "@/types"
 import { hash } from "bcryptjs";
 import { eq } from "drizzle-orm";
+
+const db = getDb();
 
 
 

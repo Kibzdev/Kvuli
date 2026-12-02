@@ -1,9 +1,10 @@
 import NextAuth, { User} from "next-auth"
 import { compare } from "bcryptjs";
 import CredentialsProvider from "next-auth/providers/credentials"
-import { db } from "./database/drizzle";
-import { users } from "./database/schema";
+import { getDb, users } from "@kvuli/database";
 import { eq } from "drizzle-orm";
+
+const db = getDb();
  
 export const { handlers, signIn, signOut, auth } = NextAuth({
   session : {
