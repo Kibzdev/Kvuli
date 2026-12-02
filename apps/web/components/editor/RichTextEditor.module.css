@@ -1,0 +1,85 @@
+/*
+ * <RichTextEditor> chrome. Rendered inside AdminEditorShell.module.css's
+ * `.shell` wherever it's used (the case study narrative fields today), so
+ * it reads that scope's CSS custom properties (--teal, --ink-20, --radius-sm,
+ * ...) by inheritance rather than redefining them here.
+ */
+
+.wrap {
+  border: 1px solid var(--ink-20, #d8dcdb);
+  border-radius: var(--radius-sm, 7px);
+  background: var(--white, #fff);
+  overflow: hidden;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px;
+  background: var(--surface, #f5f7f5);
+  border-bottom: 1px solid var(--ink-20, #d8dcdb);
+}
+
+.btn {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink-60, rgba(14, 26, 28, 0.6));
+  font-family: var(--font-body, inherit);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+}
+.btn:hover { background: var(--ink-10, rgba(14, 26, 28, 0.06)); color: var(--ink, #0e1a1c); }
+.btnActive { background: var(--teal-pale, #e1f5ee); color: var(--teal, #035159); }
+.btnItalic { font-style: italic; }
+
+.sep { width: 1px; height: 18px; background: var(--ink-20, #d8dcdb); margin: 0 4px; }
+
+.content { padding: 2px; }
+
+/* the editable ProseMirror surface + typography for the narrow allowed node
+ * set (doc §3): H3/H4, paragraph, bold/italic, bullet/ordered lists, links. */
+.prose {
+  min-height: 120px;
+  padding: 10px 12px;
+  font-family: var(--font-body, inherit);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink, #0e1a1c);
+  outline: none;
+}
+.prose p { margin: 0 0 10px; }
+.prose p:last-child { margin-bottom: 0; }
+.prose h3 { font-family: var(--font-display, inherit); font-size: 16px; font-weight: 700; margin: 16px 0 8px; }
+.prose h3:first-child { margin-top: 0; }
+.prose h4 { font-family: var(--font-display, inherit); font-size: 14px; font-weight: 700; margin: 14px 0 6px; }
+.prose h4:first-child { margin-top: 0; }
+/* list-style is set explicitly — Tailwind's Preflight (app/globals.css's
+ * `@import "tailwindcss"`) resets ul/ol to `list-style: none` globally, so
+ * without this the editor itself showed no bullet/number markers while
+ * typing a list, and the public case study page inherited the same gap
+ * (see CaseStudyDetail.module.css's matching fix). */
+.prose ul { margin: 0 0 10px; padding-left: 22px; list-style: disc; }
+.prose ol { margin: 0 0 10px; padding-left: 22px; list-style: decimal; }
+.prose li { margin-bottom: 4px; }
+.prose li p { margin: 0; }
+.prose a { color: var(--teal-light, #1d9e75); text-decoration: underline; }
+.prose strong { font-weight: 700; }
+.prose em { font-style: italic; }
+
+.prose :global(p.is-editor-empty:first-child)::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--ink-40, rgba(14, 26, 28, 0.4));
+  pointer-events: none;
+}

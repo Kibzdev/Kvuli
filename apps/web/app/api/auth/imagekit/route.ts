@@ -1,16 +1,14 @@
-// File: app/api/upload-auth/route.ts
-import config from "@/lib/config"
-import { getUploadAuthParams } from "@imagekit/next/server"
+import config from "@/lib/config";
+import { getUploadAuthParams } from "@imagekit/next/server";
 
-
-
+// Server-signed upload auth for the ImageKit client SDK — see
+// lib/imagekit.ts (uploadToImageKit) for the caller. The private key never
+// leaves this route.
 export async function GET() {
-      
-    const { token, expire, signature } = getUploadAuthParams({
-       
-        publicKey: config.env.imagekit.publicKey as string,
-        privateKey: config.env.imagekit.privateKey, 
-    })
-    
-    return Response.json({ token, expire, signature, publicKey: process.env.IMAGEKIT_PUBLIC_KEY })
+  const { token, expire, signature } = getUploadAuthParams({
+    publicKey: config.env.imagekit.publicKey,
+    privateKey: config.env.imagekit.privateKey,
+  });
+
+  return Response.json({ token, expire, signature, publicKey: config.env.imagekit.publicKey });
 }

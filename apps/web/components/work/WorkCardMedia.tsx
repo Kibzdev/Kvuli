@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 type Props = {
-  coverImage: string;
+  coverImage: string | null;
   gallery: string[];
 };
 
@@ -20,14 +20,22 @@ export default function WorkCardMedia({ coverImage, gallery }: Props) {
     return () => clearInterval(interval);
   }, [gallery]);
 
+  const src = gallery[index] || coverImage;
+
   return (
-    <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-gray-100">
-      <Image
-        src={gallery[index] || coverImage}
-        alt=""
-        fill
-        className="object-cover transition-opacity duration-300 group-hover:opacity-90"
-      />
+    <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-light-300">
+      {src ? (
+        <Image
+          src={src}
+          alt=""
+          fill
+          className="object-cover transition-opacity duration-300 group-hover:opacity-90"
+        />
+      ) : (
+        <div className="flex size-full items-center justify-center text-xs text-light-500">
+          No cover image
+        </div>
+      )}
     </div>
   );
 }

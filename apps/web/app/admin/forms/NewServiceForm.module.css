@@ -1,0 +1,12 @@
+/*
+ * Service-specific pieces only — the shared editor chrome (topbar, page,
+ * card, field, uploader, tag picker, status radio, sidebar, and the
+ * emoji/upload icon picker) lives in AdminEditorShell.module.css and is
+ * combined with this one via `cn()`.
+ */
+
+/* linked case studies — read-only. Empty for a service that doesn't exist
+ * yet (see doc: "no projects tagged with this service yet"); a real list
+ * once the service is saved and something's attached (edit mode). */
+.linkedEmpty { border: 1.5px dashed var(--ink-20); border-radius: var(--radius-sm); padding: 18px; text-align: center; color: var(--ink-40); font-size: 12px; }
+.linkedList { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }

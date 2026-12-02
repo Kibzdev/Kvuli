@@ -1,0 +1,49 @@
+/*
+ * Case-study-specific pieces only — the shared editor chrome (topbar, page,
+ * card, field, uploader, tag picker, status radio, sidebar) lives in
+ * AdminEditorShell.module.css and is combined with this one via `cn()`.
+ */
+
+/* narrative — 3 fixed <RichTextEditor> sections, see
+ * "CASE STUDIES INFORMATION ARCHITECTURE.md" §3. The section label itself
+ * is NOT editable content — it's the page template's own heading, fixed
+ * per section, same as the public render always titles these "The
+ * Challenge"/"The Build"/"The Outcome" regardless of what's typed inside. */
+.narrativeSection { margin-bottom: 18px; }
+.narrativeHeading { font-family: var(--font-display); font-size: 12.5px; font-weight: 700; color: var(--ink-60); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
+
+/* mockup gallery */
+.galleryGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.galleryItem { position: relative; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--ink-20); background: var(--surface); aspect-ratio: 4 / 3; }
+.galleryMedia { width: 100%; height: 100%; object-fit: cover; display: block; }
+.removeBtn { position: absolute; top: 5px; right: 5px; width: 20px; height: 20px; border-radius: 50%; background: rgba(14, 26, 28, 0.65); color: #fff; border: none; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; }
+.orderNum { position: absolute; bottom: 5px; left: 5px; font-family: var(--font-mono); font-size: 10px; background: rgba(14, 26, 28, 0.65); color: #fff; padding: 1px 6px; border-radius: 4px; }
+.mediaTypeBadge { bottom: auto; top: 5px; left: 5px; }
+.galleryAdd { border: 1.5px dashed var(--ink-20); border-radius: var(--radius-sm); aspect-ratio: 4 / 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; color: var(--ink-40); transition: all 0.15s; }
+.galleryAdd:hover { border-color: var(--teal-light); color: var(--teal-light); background: var(--teal-pale); }
+.plus { font-size: 20px; line-height: 1; }
+.lbl { font-size: 10.5px; }
+.galleryEmptyHint { font-size: 11.5px; color: var(--ink-40); }
+
+/* feature list table */
+.featureTable { border: 1px solid var(--ink-20); border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 10px; }
+.featureTableHead { display: grid; grid-template-columns: 1fr 1.6fr 26px 32px; gap: 10px; padding: 8px 12px; background: var(--surface); border-bottom: 1px solid var(--ink-20); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-40); }
+.featureRow { display: grid; grid-template-columns: 1fr 1.6fr 26px 32px; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--ink-20); align-items: center; }
+.featureRow:last-child { border-bottom: none; }
+.featureRow input { border: 1px solid transparent; background: transparent; font-size: 12.5px; padding: 6px 8px; border-radius: 5px; width: 100%; font-family: var(--font-body); }
+.featureRow input:hover { background: var(--surface); }
+.featureRow input:focus { outline: none; background: var(--white); border-color: var(--teal-light); box-shadow: 0 0 0 3px var(--teal-pale); }
+.dragHandle { color: var(--ink-20); font-size: 12px; margin-right: 4px; cursor: grab; }
+.featureNameCell { display: flex; align-items: center; }
+/* library-linked indicator — same visual language the doc describes for
+ * the editor: a filled dot marks a row that resolved to a features-table
+ * match (see "FEATURES INFORMATION ARCHITECTURE.md" §3). */
+.libraryDot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal-light); margin-right: 6px; flex-shrink: 0; }
+.headlineToggle { width: 22px; height: 22px; border-radius: 5px; border: none; background: none; color: var(--ink-20); font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: color 0.15s; }
+.headlineToggle:hover { color: var(--ink-40); }
+.headlineToggleOn { color: var(--lime-dark); }
+.headlineToggleOn:hover { color: var(--lime-dark); }
+.featureRemove { width: 22px; height: 22px; border-radius: 5px; border: none; background: none; color: var(--ink-40); font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.featureRemove:hover { background: var(--red-pale); color: var(--red); }
+.addFeatureBtn { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--teal-light); background: none; border: none; cursor: pointer; padding: 6px 2px; font-family: inherit; }
+.addFeatureBtn:hover { color: var(--teal); }

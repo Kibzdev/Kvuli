@@ -1,0 +1,15 @@
+/*
+ * Category-specific pieces only — the shared editor chrome (topbar, page,
+ * card, field, uploader, icon picker, status radio, sidebar) lives in
+ * AdminEditorShell.module.css and is combined with this one via `cn()`.
+ */
+
+/* tags & components — read-only, always empty for a category that doesn't
+ * exist yet (doc §2 scopes <TagEditor>/<ComponentGroupEditor> to the edit
+ * page, once category_id is real). */
+.linkedEmpty { border: 1.5px dashed var(--ink-20); border-radius: var(--radius-sm); padding: 18px; text-align: center; color: var(--ink-40); font-size: 12px; }
+.linkedEmpty code { font-family: var(--font-mono); }
+
+/* read-only summary of existing tags/components in edit mode — see
+ * CategoryForm.tsx's header comment for why the real editors aren't built. */
+.tagSummary { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--ink-60); }

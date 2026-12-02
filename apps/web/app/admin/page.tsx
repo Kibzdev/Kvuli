@@ -1,12 +1,13 @@
-import { Sidebar } from 'lucide-react'
-import React from 'react'
+import AdminPagePlaceholder from "@/components/admin/AdminPagePlaceholder";
 
-const Admin = () => {
-  return (
-    <div>
-      <h1>Admin Dashboard</h1>
-    </div>
-  )
-}
+// /admin — landing screen after login, at-a-glance snapshot.
+// See INFORMATION ARCHITECTURE.md §2 (/dashboard).
+const AdminDashboardPage = () => (
+  <AdminPagePlaceholder
+    title="Dashboard"
+    purpose="At-a-glance snapshot: lead tiers, category engagement, draft content awaiting review."
+    states={["loading skeleton", "empty (no leads yet)", "error toast on fetch failure"]}
+  />
+);
 
-export default Admin
+export default AdminDashboardPage;

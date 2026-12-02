@@ -8,9 +8,14 @@ export type SiteNavLink = {
 export type WorkItem = {
   id: string;
   title: string;
-  coverImage: string;
+  coverImage: string | null;
   gallery: string[];
   slug?: string; // optional for landing page
+  summary?: string;
+  // The linked project_categories name, e.g. "Booking & Transaction" — see
+  // "CATEGORIES INFORMATION ARCHITECTURE.md" §0. Absent when no category
+  // is linked, not a placeholder string.
+  categoryName?: string;
 };
 
 

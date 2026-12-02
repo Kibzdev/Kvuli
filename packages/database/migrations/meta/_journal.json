@@ -8,6 +8,104 @@
       "when": 1773261346677,
       "tag": "0000_modern_sasquatch",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1787641473236,
+      "tag": "0001_case_studies",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1787643134898,
+      "tag": "0002_case_study_media_type",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1787912190069,
+      "tag": "0003_services",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1787916536297,
+      "tag": "0004_verticals_and_stack_layers",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1787938636688,
+      "tag": "0005_categories",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1787941473822,
+      "tag": "0006_case_study_features_step1_drop",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1787941551839,
+      "tag": "0007_case_study_features_step2_add",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1788022509474,
+      "tag": "0008_case_study_summary_320",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1788023973142,
+      "tag": "0009_case_study_narrative_add",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1788024026990,
+      "tag": "0010_case_study_body_drop",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1788025972143,
+      "tag": "0011_clients",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1788028728008,
+      "tag": "0012_client_type_add",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1788028778170,
+      "tag": "0013_client_company_name_drop",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1788080301034,
+      "tag": "0014_condemned_king_bedlam",
+      "breakpoints": true
     }
   ]
 }

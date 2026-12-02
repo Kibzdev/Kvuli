@@ -1,0 +1,14 @@
+/*
+ * Feature-specific pieces only — the shared editor chrome (topbar, page,
+ * card, field, sidebar) lives in AdminEditorShell.module.css and is
+ * combined with this one via `cn()`.
+ */
+
+/* matrix cells preview — read-only list of what gets auto-provisioned on
+ * save (doc §2: one category_features cell per category, defaulted n/a). */
+.cellPreview { display: flex; flex-direction: column; gap: 6px; }
+.cellRow { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border: 1px solid var(--ink-20); border-radius: var(--radius-sm); background: var(--surface); }
+.cellCategory { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.cellValue { font-family: var(--font-mono); font-size: 11px; color: var(--ink-40); text-transform: uppercase; }
+
+.emptyCells { border: 1.5px dashed var(--ink-20); border-radius: var(--radius-sm); padding: 18px; text-align: center; color: var(--ink-40); font-size: 12px; }

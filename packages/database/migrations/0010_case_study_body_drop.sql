@@ -1,0 +1,1 @@
+ALTER TABLE "case_studies" DROP COLUMN "body";

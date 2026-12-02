@@ -1,0 +1,2 @@
+CREATE TYPE "public"."case_study_media_type" AS ENUM('image', 'video');--> statement-breakpoint
+ALTER TABLE "case_study_images" ADD COLUMN "media_type" "case_study_media_type" DEFAULT 'image' NOT NULL;

@@ -1,0 +1,1 @@
+ALTER TABLE "case_studies" ALTER COLUMN "summary" SET DATA TYPE varchar(320);

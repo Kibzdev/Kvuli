@@ -230,7 +230,7 @@
   }
 
   .admin-sidebar .logo {
-    @apply flex flex-row items-center gap-2 border-b border-dashed border-primary-admin/20 pb-10 max-md:justify-center;
+    @apply flex flex-row shrink-0 items-center gap-2 border-b border-dashed border-primary-admin/20 pb-4 max-md:justify-center;
   }
 
   .admin-sidebar-collapsed .logo {

@@ -1,0 +1,28 @@
+/*
+ * Client-specific pieces only — the shared editor chrome (topbar, page,
+ * card, field, uploader, status radio, sidebar) lives in
+ * AdminEditorShell.module.css and is combined with this one via `cn()`.
+ */
+
+/* contact photo — a smaller variant of the shared .uploader, since it's a
+ * secondary field within the "Point of contact" card, not the client's
+ * primary logo/photo. */
+.contactPhotoUploader { max-width: 220px; }
+.contactPhotoUploader img { height: 140px; }
+
+/* testimonials — empty state (a brand-new client, or one with none yet). */
+.linkedEmpty { border: 1.5px dashed var(--ink-20); border-radius: var(--radius-sm); padding: 18px; text-align: center; color: var(--ink-40); font-size: 12px; }
+
+/* testimonials — the real list, once there's at least one (see
+ * TestimonialForm.tsx for the actual create/edit screen this links into). */
+.testimonialList { display: flex; flex-direction: column; gap: 2px; }
+.testimonialRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--ink-10); }
+.testimonialRow:last-child { border-bottom: none; }
+.testimonialAuthor { font-size: 13px; font-weight: 600; color: var(--ink); }
+.testimonialTitle { font-weight: 400; color: var(--ink-60); }
+.testimonialMeta { display: flex; align-items: center; gap: 8px; margin-top: 3px; font-size: 11px; color: var(--ink-40); }
+.testimonialStatus { text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
+.testimonialStatusPublished { color: var(--teal-light); }
+.testimonialActions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.testimonialDelete { background: none; border: none; color: #ffb4b3; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
+.testimonialDelete:disabled { color: var(--ink-40); cursor: not-allowed; }

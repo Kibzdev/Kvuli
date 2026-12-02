@@ -1,0 +1,17 @@
+/*
+ * Stack-item-specific pieces only — the shared editor chrome (topbar,
+ * page, card, field, tag/layer picker, sidebar) lives in
+ * AdminEditorShell.module.css and is combined with this one via `cn()`.
+ * The layer picker itself reuses shared.tagChip/tagChipSelected directly
+ * (single-select instead of multi-select — same look, different behavior).
+ */
+
+/* is_addon toggle */
+.toggleRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.toggleText { flex: 1; }
+.toggleLabel { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.toggleDesc { font-size: 11px; color: var(--ink-60); margin-top: 1px; }
+.switch { position: relative; width: 40px; height: 22px; border-radius: 999px; background: var(--ink-20); border: none; cursor: pointer; transition: background 0.15s; flex-shrink: 0; padding: 0; }
+.switchOn { background: var(--teal-light); }
+.switchThumb { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--white); transition: transform 0.15s; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
+.switchOnThumb { transform: translateX(18px); }
